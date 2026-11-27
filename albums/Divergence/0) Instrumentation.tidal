@@ -5,7 +5,7 @@ marchingSnare = sound "EmuSnare:0" # amp 1.0
 
 -- E-MU DRUMULATOR
 cymbal = sound "OberheimCymbals:0" # amp 0.15 # shape 0.8 # coarse 1.6 # room 0.6 # size 0.7
-hihat = chorus (0.3, 0.5, 0.8, 0.005) (sound "EmuHiHat:1" # coarse 1.6 # room 0.05 # size 0.7)
+hihat = chorus (0.3, 0.5, 0.8, 0, 0.005) (sound "EmuHiHat:1" # coarse 1.6 # room 0.05 # size 0.7)
 kick = sound "EmuKick:3" # amp 0.8 # coarse 1.535 # octersub 0.4
 snare1 = sound "EmuSnare:1" # amp 0.7 # shape 0.7 # crush 4 # coarse 1.37 # hpf 175 # end 0.66
 snare2 = sound "EmuSnare:5" # amp 3.4 # shape 0.1 # coarse 1.46 # hpf 175 # room 0.12 # size 0.7
@@ -20,9 +20,9 @@ toms3 = toms # sound "EmuToms:9" # amp tomsAmp # pan 0.55 # speed (2 ** (-4 / 12
 toms4 = toms # sound "EmuToms:10" # amp (tomsAmp * 0.9) # pan 0.65 -- d
 
 -- BASS
-bassLFO = 20 -- 12 for The Knife's Edge, 30 for Divergence, 20 for Killing Factory, 18 for Upwards Descent, 15 for Emergence
+bassLFO = 30 -- 12 for The Knife's Edge, 30 for Divergence, 20 for Killing Factory, 18 for Upwards Descent, 15 for Emergence
 bassRelease = 0.135 -- 0.19 for The Knife's Edge, 0.17 for Divergence, 0.21 for Killing Factory, 0.145 for Upwards Descent, 0.16 for Emergence
-bass1 = chorus (0.27, 0.5, 0.8, 0) (sound "supernoise" # sustain 0.4 # release bassRelease # voice 1.0 # distort 0.15 # lpf (bassLFO * 250))
+bass1 = chorus (0.27, 0.5, 0.8, 0, 0) (sound "supernoise" # sustain 0.4 # release bassRelease # voice 1.0 # distort 0.15 # lpf (bassLFO * 250))
 bass2 = sound "moogan" # amp 0.6 # sustain 0.4 # release bassRelease # waveform 3 # unison 2 # detune1 0.02 # scatter1 0.8 # lfo (bassLFO * 0.75) # resonance 0.1 # instability 0.1
 bass3 = sound "moogan" # amp 0.45 # sustain 0.4 # release bassRelease # waveform 2 # lfo bassLFO # resonance 0.35 # pulse 0.37 # octave 4 # instability 0.3
 bass = stack [bass1, bass2, bass3] # shape 0.6 # room 0.4 # size 0.7 # coarse (bassLFO * 0.01 + 2.0) -- no coarse for Emergence
@@ -55,17 +55,17 @@ childFirstBass = stack [childFirstBass1, childFirstBass2, childFirstBass3, child
 
 -- DEMONSTRATION
 do
-  setbpm(120)
-  createSidechain 8 0 0.65 0.005 0.05
-  d1 $ note "c*4" # kick
-  d2 $ note "~ c ~ c" # snare3
-  d3 $ note "c*16" # hihat
-  d4 $ slow 4 (note "c") # cymbal
-  d5 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [c ~ ~ ~]"] # toms1
-  d6 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ c ~ ~]"] # toms2
-  d7 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ c ~]"] # toms3
-  d8 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ ~ c]"] # toms4
-  d9 $ slowcat [note "g3*16", note "bf3*16", note "d3*16", note "d3*16"] # bass
+    setbpm(120)
+    createSidechain 8 0 0.65 0.005 0.05
+    d1 $ note "c*4" # kick
+    d2 $ note "~ c ~ c" # snare5
+    d3 $ note "c*16" # hihat
+    d4 $ slow 4 (note "c") # cymbal
+    d5 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [c ~ ~ ~]"] # toms1
+    d6 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ c ~ ~]"] # toms2
+    d7 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ c ~]"] # toms3
+    d8 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ ~ c]"] # toms4
+    d9 $ slowcat [note "g3*16", note "bf3*16", note "d3*16", note "d3*16"] # bass
 
 hush
 panic
