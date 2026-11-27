@@ -1,7 +1,7 @@
 -- SETUP
 do
     createSidechain 3 0 0.55 0.001 0.06
-    
+
 -- INTRO
 
 
@@ -13,7 +13,7 @@ do
     d3 $ note "[c*2] [c*2] [c*2] [c*2] [c [c c c c c c c ~]] [c [c c c c c c c ~]] [c [c c c c c c c ~]]" # hihat # cut 1
     d4 $ note "f3 f3 f3 f3 gf3 f3 ef3" # threeBass # legato 1.02 # gain 0.96
     -- add Golgoth style howl, alien lead and screaming, sampled political crowd screams and marching bands on every other kick
-    
+
 -- VERSE
 do
     -- drums
@@ -22,13 +22,13 @@ do
 
 -- CHORUS
 do
-    
+
 -- VERSE
 do
-    
+
 -- CHORUS
 do
-    
+
 -- BRIDGE
 do
     d4 $ note "f3 f3 f3 f3 gf3 f3 e3" # "superpiano" --change harmony in the chorus to work with melody, clean up legato on synth, tom runs in between phrases for emphasis
@@ -40,5 +40,5 @@ do
 -- CHORUS
 do
     d5 $ note "f3 f3 f3 f3 gf3 f3 ef3" # "superpiano"
-    
+
 hush

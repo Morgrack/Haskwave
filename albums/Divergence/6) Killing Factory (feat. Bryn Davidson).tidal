@@ -2,10 +2,10 @@
 do
     setbpm(130)
     createSidechain 9 0 0.87 0.001 0.035
-    
+
 -- INTRO
 do
-    d1 $ slowcat 
+    d1 $ slowcat
         [
             note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "c*4",
             note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "c c c [c c]"
@@ -32,7 +32,7 @@ do
 
 -- CHORUS
 do
-    d1 $ slowcat 
+    d1 $ slowcat
         [
             note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c c]]", note "[[c [c c]] [c c] [c c] [c [c c]]]",
             note "c*8", note "c*8", note "c*8", note "c*8"
@@ -40,23 +40,23 @@ do
     d2 $ slowcat
         [
             note "~ [~ c] ~ c", note "~ [~ c] ~ c" , note "~ [~ c] ~ c", note "~ [~ c] ~ c",
-            note "~ c ~ c", note "~ c ~ c" , note "~ c ~ c", note "~ c ~ ~ c ~ c c" 
+            note "~ c ~ c", note "~ c ~ c" , note "~ c ~ c", note "~ c ~ ~ c ~ c c"
         ] # snare4 # cut 1
     d3 silence
     d4 $ slow 8 (note "c c") # cymbal
     d10 silence
-    
+
 -- VERSE
 do
-    
+
 -- CHORUS
 do
-    
+
 -- BRIDGE
 do
-    
+
 -- CHORUS
 do
-    
+
 hush
 panic

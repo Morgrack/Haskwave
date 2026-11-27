@@ -29,7 +29,7 @@ s.reboot { // server options are only updated on reboot
 		~dirt.loadSoundFiles;   // load samples (path containing a wildcard can be passed in)
 		// for example: ~dirt.loadSoundFiles("/Users/myUserName/Dirt/samples/*");
 		// s.sync; // optionally: wait for samples to be read
-		~dirt.start(57120, 0 ! 12);   // start listening on port 57120, create two busses each sending audio to channel 0
+		~dirt.start(57120, 0 ! 30);   // start listening on port 57120, create two busses each sending audio to channel 0
 		SuperDirt.default = ~dirt; // make this instance available in sclang (optional)
 
 		// optional, needed for convenient access from sclang:
@@ -38,6 +38,12 @@ s.reboot { // server options are only updated on reboot
 			~d4 = ~dirt.orbits[3]; ~d5 = ~dirt.orbits[4]; ~d6 = ~dirt.orbits[5];
 			~d7 = ~dirt.orbits[6]; ~d8 = ~dirt.orbits[7]; ~d9 = ~dirt.orbits[8];
 			~d10 = ~dirt.orbits[9]; ~d11 = ~dirt.orbits[10]; ~d12 = ~dirt.orbits[11];
+			~d13 = ~dirt.orbits[12]; ~d14 = ~dirt.orbits[13]; ~d15 = ~dirt.orbits[14];
+			~d16 = ~dirt.orbits[15]; ~d17 = ~dirt.orbits[16]; ~d18 = ~dirt.orbits[17];
+			~d19 = ~dirt.orbits[18]; ~d20 = ~dirt.orbits[19]; ~d21 = ~dirt.orbits[20];
+			~d22 = ~dirt.orbits[21]; ~d23 = ~dirt.orbits[22]; ~d24 = ~dirt.orbits[23];
+			~d25 = ~dirt.orbits[24]; ~d26 = ~dirt.orbits[25]; ~d27 = ~dirt.orbits[26];
+			~d28 = ~dirt.orbits[27]; ~d29 = ~dirt.orbits[28]; ~d30 = ~dirt.orbits[29];
 		);
 
 		// directly below here, in your own copy of this file, you could add further code that you want to call on startup

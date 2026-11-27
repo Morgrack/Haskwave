@@ -1,12 +1,41 @@
-setbpm(77)
+-- SETUP
+do
+    setbpm(77)
+    createSidechain 2 0 0.82 0.001 0.1
 
-d1 $ slowcat [note "~", note "af gf f df ~ ~ gf f"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- singing
-d2 $ slowcat [note "bf3 bf3 bf3 ~ bf3 ~ bf3 bf3 bf3 bf3 bf3 ~ bf3 ~ bf3 bf3", note "df4 df4 df4 ~ df4 ~ df4 df4 af3 af3 af3 ~ c4 ~ c4 c4"] # sound "superpiano" # amp 0.4 # room 0.3 # size 0.9 -- swirly guitar
+-- INTRO I
+do
+    d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.4 # room 0.3 # size 0.9 -- stock guitar
+    -- SFX
+    -- riser
 
-d1 $ slowcat [note "fs6 f6 ~ fs6 f6 ~ fs6 f6 ~ fs6 f6 ~ fs6 f6 ds6 cs6", note "fs6 f6 ~ fs6 f6 ~ fs6 f6 ~ fs6 f6 ~ gs6 fs6 f6 fs6"] # experimentalLead # gain 0.93 -- toms to match this, sing short on on beat then offbeat, echo this once with small synth at end of phrase as bridge
+-- INTRO II
+do
+    d1 $ note "c*4" # kick
+    d2 $ note "~ c ~ c" # snare
+    d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
+    d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
+    -- arp
+    -- riser
+    
+-- VERSE
 
-d3 $ slowcat [note "[f3*8] [f3*8]", note "[df3*8] [ef3*8]"] # bass
+-- CHORUS
 
--- combine both in final chorus
+-- BRIDGE
+
+-- VERSE
+
+-- CHORUS
+
+-- BRIDGE
+
+-- CHORUS
+
+-- OUTRO
+  -- same as chorus, all instruments fade out except voice
+
+d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
+d1 $ slowcat [note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6", note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ bf6 af6 g6 af6"] # sixLead # gain 0.93-- toms to match this, sing short on on beat then offbeat, echo this once with small synth at end of phrase as bridge
 
 hush

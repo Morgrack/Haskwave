@@ -1,0 +1,51 @@
+-- IMPORTS
+import qualified Sound.Osc.Fd as O
+import qualified Sound.Osc.Transport.Fd.Udp as O
+
+-- SIDECHAINING
+scUdp <- O.openUdp "127.0.0.1" 57120
+
+createSidechain sourceOrbit controlOrbit slopeAbove clampTime relaxTime =
+    do O.sendMessage scUdp (O.message "/createSidechain" [O.int32 sourceOrbit, O.int32 controlOrbit, O.float slopeAbove, O.float clampTime, O.float relaxTime])
+
+deleteSidechain sourceOrbit controlOrbit =
+    do O.sendMessage scUdp (O.message "/deleteSidechain" [O.int32 sourceOrbit, O.int32 controlOrbit])
+
+clearSidechains =
+    do O.sendMessage scUdp (O.message "/clearSidechains" [])
+
+-- SYNTHESIZERS
+waveform = pF "waveform"
+unison = pF "unison"
+detune1 = pF "detune1"
+detune2 = pF "detune2"
+scatter1 = pF "scatter1"
+scatter2 = pF "scatter2"
+instability = pF "instability"
+phase = pF "phase"
+pulse = pF "pulse"
+
+-- ORBITS
+d13 = p 13 . (|< orbit 12)
+d14 = p 14 . (|< orbit 13)
+d15 = p 15 . (|< orbit 14)
+d16 = p 16 . (|< orbit 15)
+d17 = p 17 . (|< orbit 16)
+d18 = p 18 . (|< orbit 17)
+d19 = p 19 . (|< orbit 18)
+d20 = p 20 . (|< orbit 19)
+d21 = p 21 . (|< orbit 20)
+d22 = p 22 . (|< orbit 21)
+d23 = p 23 . (|< orbit 22)
+d24 = p 24 . (|< orbit 23)
+d25 = p 25 . (|< orbit 24)
+d26 = p 26 . (|< orbit 25)
+d27 = p 27 . (|< orbit 26)
+d28 = p 28 . (|< orbit 27)
+d29 = p 29 . (|< orbit 28)
+d30 = p 30 . (|< orbit 29)
+
+-- UTILITIES
+bySemitones semitones = 2 ** (semitones / 12) - 1
+chorus (cAmp, cPan, cWidth, cSpeed, cNudge) (pattern) = stack [pattern # amp (cAmp / 2) # pan (cPan - (cWidth / 2)) # speed (1 - (cSpeed / 2)) # nudge cNudge, pattern # amp (cAmp / 2) # pan (cPan + (cWidth / 2)) # speed (1 + (cSpeed / 2))]
+setBPM bpm = setcps(bpm / 60 / 4) -- in case setbpm does not exist
