@@ -31,14 +31,14 @@ bass = stack [bass1, bass2, bass3] # shape 0.6 # room 0.4 # size 0.7 # coarse (b
 divergencePad = sound "moogan" # amp 0.5 # waveform 3
 
 -- THREE BASS
-threeBass1 = chorus (0.26, 0.5, 1.0, 0) (sound "supernoise" # voice 1.0 # bpf 3300 # crush 2)
+threeBass1 = chorus (0.26, 0.5, 1.0, 0, 0) (sound "supernoise" # voice 1.0 # bpf 3300 # crush 2)
 threeBass2 = sound "moogan" # amp 0.52 # waveform 3 # unison 7 # detune1 0.015 # scatter1 1.0 # lfo 20 # rate 0 # resonance 0.4 # phase 0.0 # instability 0.2 # crush 3.5
 threeBass3 = sound "moogan" # amp 0.6 # waveform 3 # unison 7 # detune1 0.009 # scatter1 0.9 # lfo 35 # rate 0 # resonance 0.4 # phase 0.7 # instability 0.1 # crush 2 # octave 4
 threeBass4 = sound "moogan" # amp 0.4 # waveform 3 # unison 3 # detune1 0.009 # scatter1 0.7 # lfo 35 # rate 0 # resonance 0.4  # phase 0.2 # instability 0.1 # octave 4
 threeBass = stack [threeBass1, threeBass2, threeBass3, threeBass4] # shape 0.8 # distort 0.1 # room 0.25 # size 0.7
 
 -- CHILD FIRST BASS
-childFirstBass1 = chorus (0.5, 0.5, 1, 0) (sound "supernoise" # voice 1.0 # distort 0.7 # bpf 3000 # lpf 1500)
+childFirstBass1 = chorus (0.5, 0.5, 1, 0, 0) (sound "supernoise" # voice 1.0 # distort 0.7 # bpf 3000 # lpf 1500)
 childFirstBass2 = sound "moogan" # amp 0.6 # waveform 3 # unison 4 # detune1 0.035 # scatter1 1.0 # lfo 50 # rate 0 # resonance 0.7 # crush 3.5 # instability 0.4 # hpf 250
 childFirstBass3 = childFirstBass2 # amp 0.6 # unison 2 # scatter1 0.7 # octave 4 # hpf 20
 childFirstBass4 = sound "moogan" # amp 0.45 # waveform 2 # lfo 50 # rate 0 # resonance 0.55 # pulse 0.37 # octave 4
@@ -58,14 +58,14 @@ do
     setbpm(120)
     createSidechain 8 0 0.65 0.005 0.05
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare5
+    d2 $ note "~ c ~ c" # snare3
     d3 $ note "c*16" # hihat
     d4 $ slow 4 (note "c") # cymbal
     d5 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [c ~ ~ ~]"] # toms1
     d6 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ c ~ ~]"] # toms2
     d7 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ c ~]"] # toms3
     d8 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ ~ c]"] # toms4
-    d9 $ slowcat [note "g3*16", note "bf3*16", note "d3*16", note "d3*16"] # bass
+    d9 $ slowcat [note "g3*16", note "bf3*16", note "d3*16", note "d3*16"] # bass # gain 0.98
 
 hush
 panic

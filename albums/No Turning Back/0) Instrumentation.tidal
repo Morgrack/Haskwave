@@ -18,22 +18,10 @@ toms4 = toms # speed (2 ** (-3 / 12)) # pan 0.8 -- af
 
 -- BASS
 bassLFO = 3
-bassRelease = 0.17 -- 0.17 for No Turning Back, 0.2 for Event Horizon, 0.25 for Nebula Nine
+bassRelease = 0.22-- 0.17 for No Turning Back, 0.2 for Event Horizon, 0.25 for Nebula Nine
 bass1 = sound "moogan" # amp 0.9 # sustain 0.3 # release bassRelease # waveform 3 # unison 12 # detune1 0.01 # scatter1 0.2 # lfo (bassLFO * 0.5) # rate 0.8 # resonance 0.05
 bass2 = sound "moogan" # amp 0.35 # sustain 0.3 # release bassRelease # waveform 3 # unison 6 # detune1 0.01 # lfo bassLFO # rate 0.8 # resonance 0.05 # phase 0.4 # octave 4
 bass = stack [bass1, bass2] # room 0.25 # size 0.85
-
--- NO TURNING BACK MID
--- todo
-
--- NO TURNING BACK BRASS I
--- todo
-
--- NO TURNING BACK BRASS II
--- todo
-
--- NO TURNING BACK ARP
--- todo
 
 -- FOUR MID
 fourMid = sound "moogan" # amp 0.7 # attack 0.05 # sustain 1.2 # release 1.2 # waveform 3 # unison 4 # detune1 0.015 # detune2 (-0.004) # scatter2 0.8 # lfo 0.75 # rate 0 # resonance 0.1 # instability 0.5 # room 0.4 # size 0.93
@@ -44,9 +32,6 @@ fourLeadLeft = sound "moogan" # amp 1.4 # waveform 2 # unison 5 # detune1 0.09 #
 -- FOUR LEAD RIGHT
 fourLeadRight = sound "moogan" # amp 1.8 # waveform 3 # unison 5 # detune1 0.07 # detune2 (-0.025) # scatter1 0.6 # lfo 12 # rate 0.14 # resonance 0.55 # instability 0.1 # hpf 275 # shape 0.2 # room 0.2 # size 0.85
 
--- FOUR CHOPPED SOAR
--- todo
-
 -- NEBULA NINE MID
 nebulaNineMid1 = sound "moogan" # amp 0.14 # waveform 2 # unison 2 # detune1 0.013 # scatter1 0.4 # lfo 7 # rate 0 # pulse 0.2 # resonance 0.39 # hpf 200
 nebulaNineMid2 = nebulaNineMid1 # pulse 0.15
@@ -55,12 +40,6 @@ nebulaNineMid = stack [nebulaNineMid1, nebulaNineMid2] # room 0.4 # size 0.9
 -- NEBULA NINE LEAD
 nebulaNineLead = sound "moogan" # amp 0.49 # attack 0.04 # sustain 1.2 # release 1.2 # waveform 3 # unison 4 # detune1 0.014 # detune2 (-0.004) # scatter2 0.8 # lfo 0.01 # rate 0 # resonance 0.04 # instability 0.5 # lpf 5500 # room 0.4 # size 0.9
 
--- NEBULA NINE SOAR
--- todo
-
--- SIX ARP
--- todo
-
 -- SIX LEAD
 sixLead1 = sound "moogan" # amp 0.04 # waveform 1 # unison 2 # detune1 0.01 # scatter1 0.8 # lfo 10 # rate 0 # phase 0.45
 sixLead2 = sound "moogan" # amp 0.6 # waveform 3 # unison 4 # detune1 0.02 # scatter2 0.8 # lfo 9 # rate 0 # resonance 0.5
@@ -68,17 +47,16 @@ sixLead3 = sound "moogan" # amp 1.1 # waveform 3 # unison 4 # detune1 0.02 # sca
 sixLead = stack [sixLead1, sixLead2, sixLead3] # sustain 0.6 # release 0.6 # crush 6.5 # distort 0.12 # room 0.4 # size 0.9
 
 -- EVENT HORIZON MID
-eventHorizonMid1 = sound "moogan" # amp 1.4 # waveform 3 # unison 7 # detune1 0.071 # detune2 (-0.029) # scatter1 0.5 # scatter2 0.5 # lfo 6.5 # rate 0.05 # resonance 0.3 # instability 0.1 # hpf 300
-eventHorizonMid2 = sound "moogan" # amp 0.4 # waveform 1 # unison 2 # detune1 0.013 # scatter1 1.0 # lfo 6 # rate 0.05 # resonance 0.2 # phase 0.4 # hpf 300
+eventHorizonMid1 = sound "moogan" # amp 1.5 # waveform 3 # unison 7 # detune1 0.071 # detune2 (-0.029) # scatter1 0.5 # scatter2 0.5 # lfo 6.5 # rate 0.05 # resonance 0.3 # instability 0.1 # hpf 300
+eventHorizonMid2 = sound "moogan" # amp 0.3 # waveform 1 # unison 2 # detune1 0.013 # scatter1 1.0 # lfo 6 # rate 0.05 # resonance 0.2 # phase 0.4 # hpf 300
 eventHorizonMid = stack [eventHorizonMid1, eventHorizonMid2] # room 0.25 # size 0.9
 
 -- EVENT HORIZON LEAD
-eventHorizonLead1 = sound "moogan" # amp 0.25 # waveform 1 # unison 2 # detune1 0.003 # scatter1 0.65 # lfo 20.0 # rate 0.0 # resonance 0.3 # phase 0.1
-eventHorizonLead2 = sound "moogan" # amp 1.3 # waveform 3 # unison 6 # detune1 0.009 # detune2 (-0.006) # scatter2 0.65 # lfo 20.0 # rate 0.0 # resonance 0.3 # instability 0.2 # octave 4
-eventHorizonLead = stack [eventHorizonLead1, eventHorizonLead2] # sustain 1.3 # release 1.3 # phasr 3 # phasdp 0.6 # room 0.25 # size 0.9
-
--- EVENT HORIZON BRASS
--- todo
+eventHorizonLeadAmp = 1.16
+eventHorizonLead1 = sound "moogan" # amp (eventHorizonLeadAmp * 0.1) # waveform 1 # unison 2 # detune1 0.006 # scatter1 0.65 # lfo 8.0 # rate 0 # resonance 0.3
+eventHorizonLead2 = sound "moogan" # amp (eventHorizonLeadAmp * 0.08) # waveform 1 # unison 2 # detune1 0.024 # scatter1 0.65 # lfo 8.0 # rate 0 # resonance 0.3 # phase 0.5 # octave 4
+eventHorizonLead3 = sound "moogan" # amp eventHorizonLeadAmp # waveform 3 # unison 6 # detune1 0.009 # detune2 (-0.006) # scatter2 0.65 # lfo 8.0 # rate 0.0 # resonance 0.3 # instability 0.9 # octave 4
+eventHorizonLead = stack [eventHorizonLead1, eventHorizonLead2, eventHorizonLead3] # attack 0.04 # sustain 1.3 # release 1.3 # phasr 3.5 # phasdp 0.7 # room 0.25 # size 0.9
 
 -- DEMONSTRATION
 do

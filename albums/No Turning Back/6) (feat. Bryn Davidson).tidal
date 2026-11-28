@@ -1,3 +1,6 @@
+-- TODO
+-- arp, riser, vocals
+
 -- SETUP
 do
     setbpm(77)
@@ -6,8 +9,6 @@ do
 -- INTRO I
 do
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.4 # room 0.3 # size 0.9 -- stock guitar
-    -- SFX
-    -- riser
 
 -- INTRO II
 do
@@ -15,27 +16,54 @@ do
     d2 $ note "~ c ~ c" # snare
     d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
-    -- arp
-    -- riser
-    
--- VERSE
-
--- CHORUS
-
--- BRIDGE
 
 -- VERSE
+do
+    d1 $ note "c*4" # kick
+    d2 $ note "~ c ~ c" # snare
+    d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
+    d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
+    d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
 
 -- CHORUS
+do
+    d1 $ slowcat [note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6", note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ bf6 af6 g6 af6"] # sixLead # gain 0.93 -- toms to match this, sing short on on beat then offbeat, echo this once with small synth at end of phrase as bridge
+    d3 $ slowcat [note "[g3*8] [g3*8]", note "[f3*8] [ef3*8]"] # bass
 
 -- BRIDGE
+do
+    d1 $ note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6" # sixLead # gain 0.93
+
+-- VERSE
+do
+    d1 $ note "c*4" # kick
+    d2 $ note "~ c ~ c" # snare
+    d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
+    d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
+    d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
 
 -- CHORUS
+do
+    d1 $ slowcat [note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6", note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ bf6 af6 g6 af6"] # sixLead # gain 0.93 -- toms to match this, sing short on on beat then offbeat, echo this once with small synth at end of phrase as bridge
+    d3 $ slowcat [note "[g3*8] [g3*8]", note "[f3*8] [ef3*8]"] # bass
+
+-- BRIDGE
+do
+    d1 $ note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6" # sixLead # gain 0.93
+
+-- BRIDGE
+-- guitar solo
+
+-- REPRISAL
+do
+    d1 $ note "c*4" # kick
+    d2 $ note "~ c ~ c" # snare
+    d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
+    d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
+    d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
+    d6 $ slowcat [note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6", note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ bf6 af6 g6 af6"] # sixLead # gain 0.93
 
 -- OUTRO
-  -- same as chorus, all instruments fade out except voice
-
-d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
-d1 $ slowcat [note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 f6 ef6", note "af6 g6 ~ af6 g6 ~ af6 g6 ~ af6 g6 ~ bf6 af6 g6 af6"] # sixLead # gain 0.93-- toms to match this, sing short on on beat then offbeat, echo this once with small synth at end of phrase as bridge
+-- same as chorus, all instruments fade out except voice
 
 hush

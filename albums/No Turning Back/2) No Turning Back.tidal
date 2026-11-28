@@ -1,3 +1,9 @@
+-- TODO
+-- blast off SFX
+-- riser, mid, vocals, brass I
+-- church bells, pad, brass II
+-- arp
+
 -- SETUP
 do
     createSidechain 4 0 0.75 0.001 0.06
@@ -10,7 +16,6 @@ do
     d3 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ g c]" # pan "~ ~ ~ [~ ~ 0.35 0.65]"] # toms # speed (2 ** (1 / 12))
     d5 $ slowcat [note "c3*16", note "[df3*8] [ef3*4 df3*4]", note "c3*16", note "[bf2*8] [af2*4 bf2*4]"] # bass # gain 1.05
     -- d7 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass
-    -- mid, vocals, riser
 
 -- CHORUS
 do
@@ -20,7 +25,6 @@ do
     d3 $ note "~ ~ ~ ~ c ~ ~ ~ ~ ~" # cymbal
     d5 $ note "c3*4 c3*4 c3*4 c3*4 af3*4 af3*4 ef3*4 ef3*4 d3*4 d3*4" # bass
     d6 $ note "c ~ ~ [~ c f g] af [~ ~ g f] ef [~ g] d [~ g]" # legato 2 # sound "superpiano" # room 0.3 # size 0.9 -- main brass transition in, like A New World, cymbal hits, choral
-    -- church bells, pad
 
 -- VERSE
 do
@@ -31,7 +35,6 @@ do
     d4 $ note "c*16" # hihat
     d5 $ slowcat [note "c3*16", note "[df3*8] [ef3*4 df3*4]", note "c3*16", note "[bf2*8] [af2*4 bf2*4]"] # bass # gain 1.05
     -- d7 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass
-    -- mid, arp, vocals, riser
 
 -- CHORUS
 

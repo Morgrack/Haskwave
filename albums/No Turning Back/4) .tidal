@@ -1,26 +1,36 @@
-setbpm(70)
+-- TODO
+-- instrumentation
+-- lead left, lead right, chopped soar, vocals
 
-d1 $ slowcat [note "c5 [~ a4] c5 d5", note "b4 [~ g4] b4 c5", note "a4 [~ f4] a4 b4", note "g4", note "c5 [~ [a4 b4]] c5 d5", note "b4 [~ [g4 a4]] b4 c5", note "a4 [~ [f4 g4]] a4 b4", note "g4"] # sound "superpiano" # room 0.3 # size 0.9
+-- SETUP
+do
+    setbpm(70)
 
-d1 $ slowcat [note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5"] # fourMid # lfo 4 
+-- INTRO
 
-d2 $ slowcat [note "e3*16", note "a3*8 g3*8", note "e3*16", note "fs3*8 g3*8"] # bass
+-- SECTION A
+do
+    d1 $ slowcat [note "c5 [~ a4] c5 d5", note "b4 [~ g4] b4 c5", note "a4 [~ f4] a4 b4", note "g4", note "c5 [~ [a4 b4]] c5 d5", note "b4 [~ [g4 a4]] b4 c5", note "a4 [~ [f4 g4]] a4 b4", note "g4"] # sound "superpiano" # room 0.3 # size 0.9
 
-d3 $ note "e3" # fourLeadLeft # pan 0.35
+-- SECTION B
+do
+    d1 $ slowcat [note "c5 [~ a4] c5 d5", note "b4 [~ g4] b4 c5", note "a4 [~ f4] a4 b4", note "g4", note "c5 [~ [a4 b4]] c5 d5", note "b4 [~ [g4 a4]] b4 c5", note "a4 [~ [f4 g4]] a4 b4", note "g4"] # sound "superpiano" # room 0.3 # size 0.9
 
-d4 $ note "e3" # fourLeadRight # pan 0.65
+-- SECTION C
+do
+    d1 $ slowcat [note "c c [~ c] c"] # kick
+    d2 $ slowcat [note "~ c ~ c"] # snare
+    d3 $ slowcat [note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5"] # fourMid # lfo 4
+    d4 $ slowcat [note "e3*16", note "a3*8 g3*8", note "e3*16", note "fs3*8 g3*8"] # bass
 
-d3 $ slow 2 (note "c") # cymbal
+-- SECTION D
+do
+    d1 $ slowcat [note "c c [~ c] c"] # kick
+    d2 $ slowcat [note "~ c ~ c"] # snare
+    d3 $ slowcat [note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5"] # fourMid # lfo 4 # gain 1.1
+    d4 $ slowcat [note "e3*16", note "a3*8 g3*8", note "e3*16", note "fs3*8 g3*8"] # bass
+
+-- OUTRO
+-- fade out everything except vocals, which become more conversation like, until sigh
 
 hush
-panic
-
--- a b structure, initially just simple bass, singing and simple upper melodic instrument, no snare
--- THEN
--- bass
--- main synth
--- panned growly synth in right ear, think Sky High from Deep Fantasy
--- panned classic detuned saw in left ear
--- pad
--- singing
--- minimal sidechaining on drums
