@@ -1,0 +1,12 @@
+-- DRUMS (LINN 9000)
+kick = sound "Linn9000Kick:3" # amp 0.8 # shape 0.2 # octersub 0.25 # coarse 1.69
+snare = sound "Linn9000Snare:9" # amp 1.4 # shape 0.5 # coarse 1.59 # hpf 140 # room 0.05 # size 0.7
+
+-- DEMONSTRATION
+do
+    setbpm(150)
+    d1 $ cat (r 3 (n "c*4") ++ [n "c c c [c [c c]]"]) # kick
+    d2 $ n "~ c ~ c" # snare
+
+hush
+panic

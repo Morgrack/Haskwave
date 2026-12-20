@@ -48,4 +48,5 @@ d30 = p 30 . (|< orbit 29)
 -- UTILITIES
 bySemitones semitones = 2 ** (semitones / 12) - 1
 chorus (cAmp, cPan, cWidth, cSpeed, cNudge) (pattern) = stack [pattern # amp (cAmp / 2) # pan (cPan - (cWidth / 2)) # speed (1 - (cSpeed / 2)) # nudge cNudge, pattern # amp (cAmp / 2) # pan (cPan + (cWidth / 2)) # speed (1 + (cSpeed / 2))]
+r = replicate
 setBPM bpm = setcps(bpm / 60 / 4) -- in case setbpm does not exist

@@ -1,5 +1,5 @@
 -- TODO
--- arp, riser, vocals
+-- guitar, arp, riser, vocals
 
 -- SETUP
 do
@@ -13,14 +13,14 @@ do
 -- INTRO II
 do
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
 
 -- VERSE
 do
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
     d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
@@ -37,10 +37,10 @@ do
 -- VERSE
 do
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
-    d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
+    -- d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals
 
 -- CHORUS
 do
@@ -57,7 +57,7 @@ do
 -- REPRISAL
 do
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "[c3*8] [c3*8]", note "[ef3*8] [bf2*8]"] # bass
     d4 $ slowcat [note "c4 c4 c4 ~ c4 ~ c4 c4 c4 c4 c4 ~ c4 ~ c4 c4", note "ef4 ef4 ef4 ~ ef4 ~ ef4 ef4 bf3 bf3 bf3 ~ d4 ~ d4 d4"] # sound "superpiano" # amp 0.35 # phasr 1 # phasdp 1 # room 0.3 # size 0.9 -- swirly guitar
     d5 $ slowcat [note "~", note "bf af g ef ~ ~ af g"] # sound "superpiano" # sound "superpiano" # amp 0.6 # room 0.3 # size 0.9 -- backing vocals

@@ -1,41 +1,58 @@
--- SAMPLES
-anvil = sound "Metallic:0" # amp 0.08 # shape 0.85 # krush 0.25 # speed (2 ** (-6 / 12)) # room 0.2 # size 0.7 |>| coarse (1.25 + rand * 0.25)
-marchingKick = sound "EmuKick:0" # amp 1.0
-marchingSnare = sound "EmuSnare:0" # amp 1.0
+-- DRUMS (E-MU DRUMULATOR)
+crash = sound "DrumulatorRock:0" # amp 0.27 # pan 0.25 # room 0.6 # size 0.7 |>| coarse (1.52 + rand * 0.05)
+hihat = chorus (0.17, 0.5, 0.9, 0, 0.005) (sound "DrumulatorElectronic1:1" # coarse 1.6 # pan 0.3 # room 0.07 # size 0.7)
+kick = sound "DrumulatorElectronic1:2" # amp 1.0 # octer 0.25 # octersub 0.4 # coarse 1.535
+ride = sound "DrumulatorElectronic1:0" # amp 0.36 # pan 0.65 # room 0.45 # size 0.75 |>| coarse (1.5 + rand * 0.1)
+snare1 = sound "DrumulatorElectronic1:4" # amp 2.15 # shape 0.32 # coarse 1.465 # hpf 185 # room 0.15 # size 0.7 # begin 0.006
+snare2 = sound "DrumulatorExtraSnares:0" # amp 1.3 # shape 0.8 # coarse 1.73 # hpf 185 # room 0.07 # size 0.7 # begin 0.025
+snare3 = sound "DrumulatorExtraSnares:1" # amp 1.15 # shape 0.7 # coarse 1.6 # hpf 175 # room 0.07 # size 0.7 # begin 0.041
+snare4 = sound "DrumulatorExtraSnares:2" # amp 0.37 # shape 0.9 # crush 7.0 # octersub 0.5 # speed 1.01 # room 0.15 # size 0.7 # begin 0.005
+tomsAmp = 1.2
+toms = shape 0.3 # hpf 225 # room 0.07 # size 0.7
+toms1 = toms # sound "DrumulatorExtraToms:0" # amp (tomsAmp * 0.85) # pan 0.3 -- d
+toms2 = toms # sound "DrumulatorExtraToms:2" # amp tomsAmp # pan 0.4 -- a
+toms3 = toms # sound "DrumulatorExtraToms:2" # amp tomsAmp # pan 0.55 # speed (2 ** (-4 / 12)) -- f
+toms4 = toms # sound "DrumulatorExtraToms:1" # amp (tomsAmp * 0.9) # pan 0.65 -- d
 
--- E-MU DRUMULATOR
-cymbal = sound "OberheimCymbals:0" # amp 0.15 # shape 0.8 # coarse 1.6 # room 0.6 # size 0.7
-hihat = chorus (0.3, 0.5, 0.8, 0, 0.005) (sound "EmuHiHat:1" # coarse 1.6 # room 0.05 # size 0.7)
-kick = sound "EmuKick:3" # amp 0.8 # coarse 1.535 # octersub 0.4
-snare1 = sound "EmuSnare:1" # amp 0.7 # shape 0.7 # crush 4 # coarse 1.37 # hpf 175 # end 0.66
-snare2 = sound "EmuSnare:5" # amp 3.4 # shape 0.1 # coarse 1.46 # hpf 175 # room 0.12 # size 0.7
-snare3 = sound "EmuSnare:8" # amp 1.1 # shape 0.7 # coarse 1.6 # hpf 175 # room 0.05 # size 0.7
-snare4 = sound "EmuSnare:9" # amp 0.47 # shape 0.9 # crush 7.0 # octersub 0.4 # speed 1.01 # room 0.12 # size 0.7
-snare5 = sound "EmuSnare:11" # amp 1.3 # shape 0.8 # coarse 1.73 # hpf 190 # room 0.05 # size 0.7
-toms = shape 0.3 # hpf 175 # room 0.07 # size 0.7
-tomsAmp = 1.15
-toms1 = toms # sound "EmuToms:8" # amp (tomsAmp * 0.85) # pan 0.3 -- d
-toms2 = toms # sound "EmuToms:9" # amp tomsAmp # pan 0.4 -- a
-toms3 = toms # sound "EmuToms:9" # amp tomsAmp # pan 0.55 # speed (2 ** (-4 / 12)) -- f
-toms4 = toms # sound "EmuToms:10" # amp (tomsAmp * 0.9) # pan 0.65 -- d
+-- GUITARS
+--- TODO
+
+-- SFX
+anvil = sound "metallic:0" # amp 0.16 # shape 0.3 # krush 0.25 # crush 2.2 # speed (2 ** (-6 / 12)) # room 0.8 # size 0.7 |>| coarse (1.35 + rand * 0.25)
+
+-- VOCALS
+-- TODO
 
 -- BASS
-bassLFO = 30 -- 12 for The Knife's Edge, 30 for Divergence, 20 for Killing Factory, 18 for Upwards Descent, 15 for Emergence
-bassRelease = 0.135 -- 0.19 for The Knife's Edge, 0.17 for Divergence, 0.21 for Killing Factory, 0.145 for Upwards Descent, 0.16 for Emergence
-bass1 = chorus (0.27, 0.5, 0.8, 0, 0) (sound "supernoise" # sustain 0.4 # release bassRelease # voice 1.0 # distort 0.15 # lpf (bassLFO * 250))
-bass2 = sound "moogan" # amp 0.6 # sustain 0.4 # release bassRelease # waveform 3 # unison 2 # detune1 0.02 # scatter1 0.8 # lfo (bassLFO * 0.75) # resonance 0.1 # instability 0.1
-bass3 = sound "moogan" # amp 0.45 # sustain 0.4 # release bassRelease # waveform 2 # lfo bassLFO # resonance 0.35 # pulse 0.37 # octave 4 # instability 0.3
-bass = stack [bass1, bass2, bass3] # shape 0.6 # room 0.4 # size 0.7 # coarse (bassLFO * 0.01 + 2.0) -- no coarse for Emergence
+bassAmp = 0.5
+bassFilter = 30 -- 30 for demonstration, 12 for The Knife's Edge, 30 for Divergence, 20 for Sunk Cost, 18 for Upwards Descent, 15 for Emergence
+bassRelease = 0.135 -- 0.135 for demonstration, 0.19 for The Knife's Edge, 0.17 for Divergence, 0.21 for Sunk Cost, 0.145 for Upwards Descent, 0.16 for Emergence
+bass1 = chorus ((bassAmp * 0.435), 0.5, 0.8, 0, 0) (sound "supernoise" # sustain 0.4 # release bassRelease # voice 1.0 # distort 0.15 # lpf (bassFilter * 250) # resonance 0.05)
+bass2 = sound "moogan" # amp bassAmp # sustain 0.4 # release bassRelease # waveform 3 # unison 2 # detune1 0.02 # scatter1 0.8 # lfo (bassFilter * 0.75) # resonance 0.1 # instability 0.1
+bass3 = sound "moogan" # amp (bassAmp * 0.75) # sustain 0.4 # release bassRelease # waveform 2 # lfo bassFilter # resonance 0.35 # pulse 0.37 # octave 4 # instability 0.3
+bass = stack [bass1, bass2, bass3] # shape 0.6 # room 0.5 # size 0.7 # coarse (bassFilter * 0.01 + 2.0) -- no coarse for Emergence
 
--- DIVERGENCE PAD
-divergencePad = sound "moogan" # amp 0.5 # waveform 3
+-- DIVERGENCE BASS
+divergenceBassAmp = 0.35
+divergenceBass1 = chorus ((divergenceBassAmp * 0.8), 0.5, 1.0, 0.0, 0.0) (sound "supernoise" # voice 1.0 # resonance 0.5 # distort 0.85 # bpf 250 # hpf 650)
+divergenceBass2 = chorus ((divergenceBassAmp * 0.35), 0.5, 0.95, 0.0, 0.0) (sound "supernoise" # voice 1.0 # resonance 0.3 # bpf 2800 # bpq 1)
+divergenceBass3 = sound "moogan" # amp (divergenceBassAmp * 0.38) # waveform 3 # unison 6 # detune1 0.04 # detune2 (-0.01) # scatter1 0.45 # scatter2 0.45 # lfo 35 # rate 0 # resonance 0.35 # phase 0.5 # instability 0.6 # crush 2.4 # coarse 1.6 # hpf 185
+divergenceBass4 = sound "moogan" # amp (divergenceBassAmp * 0.88) # waveform 3 # unison 6 # detune1 0.044 # detune2 (-0.004) # scatter1 0.4 # scatter2 0.4 # lfo 35 # rate 0 # resonance 0.15 # phase 0.5 # instability 0.6 # crush 2.4 # coarse 1.6 # octave 4 # hpf 100
+divergenceBass5 = sound "moogan" # amp (divergenceBassAmp * 0.42) # waveform 3 # unison 3 # detune1 0.01 # scatter1 0.35 # lfo 3 # rate 0 # resonance 0 # phase 0.15 # instability 0.1 # octave 4
+divergenceBass = stack [divergenceBass1, divergenceBass2, divergenceBass3, divergenceBass4, divergenceBass5] # shape 0.75 # room 0.5 # size 0.7
 
--- THREE BASS
-threeBass1 = chorus (0.26, 0.5, 1.0, 0, 0) (sound "supernoise" # voice 1.0 # bpf 3300 # crush 2)
-threeBass2 = sound "moogan" # amp 0.52 # waveform 3 # unison 7 # detune1 0.015 # scatter1 1.0 # lfo 20 # rate 0 # resonance 0.4 # phase 0.0 # instability 0.2 # crush 3.5
-threeBass3 = sound "moogan" # amp 0.6 # waveform 3 # unison 7 # detune1 0.009 # scatter1 0.9 # lfo 35 # rate 0 # resonance 0.4 # phase 0.7 # instability 0.1 # crush 2 # octave 4
-threeBass4 = sound "moogan" # amp 0.4 # waveform 3 # unison 3 # detune1 0.009 # scatter1 0.7 # lfo 35 # rate 0 # resonance 0.4  # phase 0.2 # instability 0.1 # octave 4
-threeBass = stack [threeBass1, threeBass2, threeBass3, threeBass4] # shape 0.8 # distort 0.1 # room 0.25 # size 0.7
+-- DIVERGENCE SOAR
+divergenceSoarAmp = 0.2
+divergenceSoar1 = chorus (divergenceSoarAmp * 0.45, 0.65, 0.4, 0, 0) (sound "supernoise" # voice 0.15 # pitch1 1 # slide (-0.3) # resonance 0.15)
+divergenceSoar2 = chorus (divergenceSoarAmp, 0.5, 0.65, 0.1, 0.005) (sound "moogan" # shape 0.4 # waveform 2 # unison 5 # detune1 0.1 # detune2 (-0.04) # scatter1 0.4 # lfo 0.3 # rate 0 # resonance 0.3 # pulse 0.45 # instability 0.05 # crush 5 # krush 0.5 # tremolodepth 0.4 # tremolorate 8.5)
+divergenceSoar = stack [divergenceSoar1, divergenceSoar2] # distort 0.55 # bpf 2100 # bpq 2.5 # hpf 425 # room 0.96 # size 0.9
+
+-- SCAM OF THE PEOPLE BASS
+scamOfThePeopleBass1 = chorus (0.26, 0.5, 1.0, 0, 0) (sound "supernoise" # voice 1.0 # bpf 3300 # crush 2)
+scamOfThePeopleBass2 = sound "moogan" # amp 0.52 # waveform 3 # unison 7 # detune1 0.015 # scatter1 1.0 # lfo 20 # rate 0 # resonance 0.4 # phase 0.0 # instability 0.2 # crush 3.5
+scamOfThePeopleBass3 = sound "moogan" # amp 0.6 # waveform 3 # unison 7 # detune1 0.009 # scatter1 0.9 # lfo 35 # rate 0 # resonance 0.4 # phase 0.7 # instability 0.1 # crush 2 # octave 4
+scamOfThePeopleBass4 = sound "moogan" # amp 0.4 # waveform 3 # unison 3 # detune1 0.009 # scatter1 0.7 # lfo 35 # rate 0 # resonance 0.4  # phase 0.2 # instability 0.1 # octave 4
+scamOfThePeopleBass = stack [scamOfThePeopleBass1, scamOfThePeopleBass2, scamOfThePeopleBass3, scamOfThePeopleBass4] # shape 0.8 # distort 0.1 # room 0.25 # size 0.7
 
 -- CHILD FIRST BASS
 childFirstBass1 = chorus (0.5, 0.5, 1, 0, 0) (sound "supernoise" # voice 1.0 # distort 0.7 # bpf 3000 # lpf 1500)
@@ -45,7 +62,6 @@ childFirstBass4 = sound "moogan" # amp 0.45 # waveform 2 # lfo 50 # rate 0 # res
 childFirstBass = stack [childFirstBass1, childFirstBass2, childFirstBass3, childFirstBass4] # shape 0.6 # coarse 2.05 # room 0.3 # size 0.7
 
 -- FULL BASS IDEAS
--- 2) noise + noise + saw + subsaw + subsaw
 -- 3) noise + saw + subsaw + subsaw
 -- 7) noise + saw + subsaw + subsquare
 
@@ -53,19 +69,23 @@ childFirstBass = stack [childFirstBass1, childFirstBass2, childFirstBass3, child
 -- 6) noise + saw + subsaw
 -- 8) noise + fitered + saw
 
+setbpm(114)
+d1 $ slowcat [note "ef3 _ _ ef3 _ _ _ _", note "ef3 _ _ ef3 _ gf3 _ _", note "d3 _ _ d3 _ _ _ _", note "d3 _ _ f3 _ d3 _ _"] # divergenceBass
+
 -- DEMONSTRATION
 do
+    createSidechain 9 0 0.68 0.001 0.04
     setbpm(120)
-    createSidechain 8 0 0.65 0.005 0.05
-    d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare3
-    d3 $ note "c*16" # hihat
-    d4 $ slow 4 (note "c") # cymbal
-    d5 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [c ~ ~ ~]"] # toms1
-    d6 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ c ~ ~]"] # toms2
-    d7 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ c ~]"] # toms3
-    d8 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ ~ c]"] # toms4
-    d9 $ slowcat [note "g3*16", note "bf3*16", note "d3*16", note "d3*16"] # bass # gain 0.98
+    d1 $ n "c*4" # kick
+    d2 $ n "~ c ~ c" # snare3
+    d3 $ n "c*16" # hihat
+    d4 $ cat (r 2 (n "~") ++ [note "[c ~] [~ ~] [c ~] [c [~ ~]]", n "c"]) # crash
+    d5 $ cat [note "~", note "~ ~ ~ [~ c]", note "[~ ~] [~ c] [~ c] [~ [c c]]", n "~"] # ride
+    d6 $ cat (r 3 (n "~") ++ [n "~ ~ ~ [c ~ ~ ~]"]) # toms1
+    d7 $ cat (r 3 (n "~") ++ [n "~ ~ ~ [~ c ~ ~]"]) # toms2
+    d8 $ cat (r 3 (n "~") ++ [n "~ ~ ~ [~ ~ c ~]"]) # toms3
+    d9 $ cat (r 3 (n "~") ++ [n "~ ~ ~ [~ ~ ~ c]"]) # toms4
+    d10 $ cat [n "g3*16", n "bf3*16", n "d3*16", n "d3*16"] # bass
 
 hush
 panic

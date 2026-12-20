@@ -1,29 +1,34 @@
 -- SETUP
 do
-    createSidechain 4 0 0.85 0.005 0.04
+    createSidechain 4 0 0.87 0.005 0.04
     setbpm(120)
 
--- VERSE
+quickSynth = chorus (0.8, 0.5, 0.9, 0.003, 0.005) (sound "moogan" # amp 0.5 # waveform 3 # unison 4 # detune1 0.02 # detune2 (-0.01) # scatter1 0.35 # lfo 3.25 # resonance 0.3 # rate 0 # room 0.6 # size 0.8 # instability 0.15 # shape 0.2)
+
+-- INTRO
 do
-    d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare2
-    d3 $ note "c*12" # hihat
-    d5 $ slowcat [note "d3*12", note "e3*12", note "f3*12", note "c3*12", note "d3*12", note "e3*12", note "f3*12", note "g3*12"] # bass # gain 1.03
+    d6 $ cat
+        [
+            n "d5", n "f5 e5", n "f5" # legato 1.8, n "~ ~ ~ [d5 e5 f5]" # legato "0.85",
+            n "g5", n "f5 [e5 c5]", n "d5" # legato 2, n "~",
+            n "a5", n "bf5 a5", n "f5" # legato 1.8, n "~ ~ ~ [d5 e5 f5]" # legato "0.85",
+            n "g5", n "f5 [e5 c5]", n "d5"  # legato 2, n "~"
+        ] # quickSynth
 
 -- CHORUS
 do
     d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare2
+    d2 $ note "~ c ~ c" # snare1
     d3 $ note "c*12" # hihat
-    d5 $ slowcat [note "a3*12", note "g3*12", note "f3*12", note "e3*12", note "a3*12", note "g3*12", note "f3*12", note "c3*12"] # bass # gain 1.03
+    d5 $ slowcat [note "d3*12", note "e3*12", note "f3*12", note "g3*12", note "d3*12", note "e3*12", note "f3*12", note "c3*12"] # bass
+    d6 $ cat
+        [
+            note "d5 [~ [a4 d5 a4]]" # legato "1.5 0.85 0.85 0.85", note "e5 [g5 f5 e5]", note "f5 g5 a5 [g5 a5 g5]" # legato "1 1 1 0.85", note "bf5 a5",
+            note "d5 [~ [a4 d5 a4]]" # legato "1.5 0.85 0.85 0.85", note "e5 [g5 f5 e5]", note "f5 e5 d5 [c5 d5 c5]" # legato "1 1 1 0.85", note "f5 e5"
+        ] # quickSynth
+
+-- VERSE I
+do
+    d6 $ cat [n "d3*6 [f3 c3]", n "d3*6 [g3 f3 e3]"] # sound "superpiano" # room 0.3 # size 0.8 # gain 1.1
 
 hush
-panic
-
-quickSynth = sound "moogan" # amp 0.38 # waveform 3 # unison 3 # detune1 0.016 # scatter1 0.7 # lfo 4.5 # resonance 0.15 # rate 0 # room 0.5 # size 0.8 # instability 0.05 # shape 0.2
-
-d6 $ slowcat
-    [
-        note "d5 [~ [a4 d5 a4]]" # legato "1.5 0.8 0.8 0.8", note "e5 [g5 f5 e5]", note "f5 e5 d5 [c5 d5 c5]" # legato "1 1 1 0.8", note "f5 e5",
-        note "d5 [~ [a4 d5 a4]]" # legato "1.5 0.8 0.8 0.8", note "e5 [g5 f5 e5]", note "f5 g5 a5 [g5 a5 g5]" # legato "1 1 1 0.8", note "bf5 a5"
-    ] # quickSynth

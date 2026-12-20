@@ -1,42 +1,54 @@
 -- TODO
 -- blast off SFX
--- riser, mid, vocals, brass I
--- church bells, pad, brass II
+-- riser, mid, brass I, vocals,
+-- church bells SFX, pad, brass II
 -- arp
 
 -- SETUP
 do
     createSidechain 4 0 0.75 0.001 0.06
 
+-- INTRO
+
 -- VERSE
 do
     setcps(85 / 60 / 4)
     d1 $ slowcat [note "c*4", note "c c c [c c]"] # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ g c]" # pan "~ ~ ~ [~ ~ 0.35 0.65]"] # toms # speed (2 ** (1 / 12))
     d5 $ slowcat [note "c3*16", note "[df3*8] [ef3*4 df3*4]", note "c3*16", note "[bf2*8] [af2*4 bf2*4]"] # bass # gain 1.05
-    -- d7 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass
+    d6 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass, like Combine brass frm HL2
 
 -- CHORUS
 do
     setcps(85 / 60 / 10)
     d1 $ note "c*10" # kick
-    d2 $ note "~ c ~ c ~ c ~ c ~ c" # snare
-    d3 $ note "~ ~ ~ ~ c ~ ~ ~ ~ ~" # cymbal
+    d2 $ note "~ c ~ c ~ c ~ c ~ c" # snare1
+    d3 $ note "[~ ~ ~ [~ c] ~] ~" # crash
+    d4 $ note "[~ ~ ~ ~ c] ~" # ride
     d5 $ note "c3*4 c3*4 c3*4 c3*4 af3*4 af3*4 ef3*4 ef3*4 d3*4 d3*4" # bass
-    d6 $ note "c ~ ~ [~ c f g] af [~ ~ g f] ef [~ g] d [~ g]" # legato 2 # sound "superpiano" # room 0.3 # size 0.9 -- main brass transition in, like A New World, cymbal hits, choral
+    d6 $ note "c6 ~ ~ [~ c6 f6 g6] af6 [~ ~ g6 f6] ef6 [~ g6] d6 [~ g6]" # legato "3.25 1 1 [1 1 1 1] 1.55 [1 1 1 1] 1.55 [1 1] 1.55 [1 1]" # eventHorizonBrass # lfo 1.5 # octave 4 -- main brass transition in, like A New World, cymbal hits, choral
 
 -- VERSE
 do
     setcps(85 / 60 / 4)
     d1 $ slowcat [note "c*4", note "c c c [c c]"] # kick
-    d2 $ note "~ c ~ c" # snare
+    d2 $ note "~ c ~ c" # snare1
     d3 $ slowcat [note "~", note "~", note "~", note "~ ~ ~ [~ ~ g c]" # pan "~ ~ ~ [~ ~ 0.35 0.65]"] # toms # speed (2 ** (1 / 12))
     d4 $ note "c*16" # hihat
     d5 $ slowcat [note "c3*16", note "[df3*8] [ef3*4 df3*4]", note "c3*16", note "[bf2*8] [af2*4 bf2*4]"] # bass # gain 1.05
-    -- d7 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass
+    d6 silence
+    -- d6 $ slowcat [note "c [~ c] af g", note "c [~ c] af g", note "c [~ c] af g", note "f [~ f] ef df"] # sound "superpiano" # room 0.3 # size 0.9 -- light brass
 
 -- CHORUS
+do
+    setcps(85 / 60 / 10)
+    d1 $ note "c*10" # kick
+    d2 $ note "~ c ~ c ~ c ~ c ~ c" # snare1
+    d3 $ note "[~ ~ ~ [~ c] ~] ~" # crash
+    d4 $ note "[~ ~ ~ ~ c] ~" # ride
+    d5 $ note "c3*4 c3*4 c3*4 c3*4 af3*4 af3*4 ef3*4 ef3*4 d3*4 d3*4" # bass
+    d6 $ note "c6 ~ ~ [~ c6 f6 g6] af6 [~ ~ g6 f6] ef6 [~ g6] d6 [~ g6]" # legato "3.25 1 1 [1 1 1 1] 1.55 [1 1 1 1] 1.55 [1 1] 1.55 [1 1]" # eventHorizonBrass # lfo 1.5 # octave 4 -- main brass transition in, like A New World, cymbal hits, choral
 
 -- BRIDGE
 

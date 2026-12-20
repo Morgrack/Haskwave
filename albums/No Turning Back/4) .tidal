@@ -18,17 +18,17 @@ do
 
 -- SECTION C
 do
-    d1 $ slowcat [note "c c [~ c] c"] # kick
-    d2 $ slowcat [note "~ c ~ c"] # snare
-    d3 $ slowcat [note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5"] # fourMid # lfo 4
-    d4 $ slowcat [note "e3*16", note "a3*8 g3*8", note "e3*16", note "fs3*8 g3*8"] # bass
+    d1 $ n "c c [~ c] c" # kick
+    d2 $ n "~ c ~ c" # snare1
+    d3 $ slow 4 (n "[[e5 c5] [e5 c5] [e5 c5] fs5]*2 [[e5 b4] [e5 b4] [e5 b4] fs5]*2") # fourMid # lfo 0.65
+    d4 $ cat [n "e3*16", n "a3*8 g3*8", n "e3*16", n "fs3*8 g3*8"] # bass
 
 -- SECTION D
 do
-    d1 $ slowcat [note "c c [~ c] c"] # kick
-    d2 $ slowcat [note "~ c ~ c"] # snare
-    d3 $ slowcat [note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 c5] [e5 c5] [e5 c5] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5", note "[e5 b4] [e5 b4] [e5 b4] fs5"] # fourMid # lfo 4 # gain 1.1
-    d4 $ slowcat [note "e3*16", note "a3*8 g3*8", note "e3*16", note "fs3*8 g3*8"] # bass
+    d1 $ note "c c [~ c] c" # kick
+    d2 $ note "~ c ~ c" # snare1
+    d3 $ slow 4 (note "[[e5 c5] [e5 c5] [e5 c5] fs5]*2 [[e5 b4] [e5 b4] [e5 b4] fs5]*2") # fourMid # lfo 4
+    d4 $ cat [n "e3*16", n "a3*8 g3*8", n "e3*16", n "fs3*8 g3*8"] # bass
 
 -- OUTRO
 -- fade out everything except vocals, which become more conversation like, until sigh

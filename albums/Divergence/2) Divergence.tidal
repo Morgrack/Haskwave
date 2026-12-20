@@ -1,52 +1,97 @@
 -- TODO
--- divergenceBass
--- divergencePad
--- divergenceLead
+-- forge SFX, quick riser
+-- lead (very airy)
+-- vocals
 
 -- SETUP
 do
     setbpm(87)
-    createSidechain 9 0 0.97 0.001 0.01
-    createSidechain 11 0 0.62 0.001 0.02
+    createSidechain 10 0 0.97 0.001 0.01
+    createSidechain 11 0 0.62 0.001 0.019
+    createSidechain 12 0 0.81 0.001 0.019
 
 -- SECTION A
 do
-    let phrase1 = note "g5 ~ f5 ~ af5 ~ f5 af5 g5 g5 af5 f5 af5 g5 f5 ~"
-    let phrase2 = note "g5 ~ f5 ~ af5 ~ f5 af5 g5 g5 af5 f5 bf5 f5 g5 ~"
-    d1 $ note "c ~ c ~ c c c c c c c c c c c ~" # kick
-    d2 $ note "~ ~ ~ ~ c ~ ~ ~ ~ ~ ~ ~ ~ ~ c ~" # snare4
-    -- d3-d6 toms, d7 hihat
-    d8 $ slowcat [phrase1, phrase2, phrase1, phrase2, phrase1, phrase2, phrase1, phrase1] # chorus (0.12, 0.5, 0.9, 0.005) (anvil)
-    d9 $ slowcat [note "~", note "~", note "~", note "~", phrase1, phrase2, phrase1, phrase1] # chorus (0.12, 0.5, 0.9, 0.005) (anvil # octave 6 # gain 0.98)
-    -- d10 $ slowcat [note "[[g3 ~ f3 ~] g3] ~" # legato "0.75 2.75 1 1"] # divergenceBass
-    -- d10-d11 anvil
+    let tomsRandomisation = gain (rand * 0.05 + 0.6)
+    let tomsPattern1 = n "~ [c*12] [c*12] [c*6 ~]" # tomsRandomisation
+    let tomsPattern2 = n "~ [c*12] [c*12] [c*6 ~]" # tomsRandomisation
+    let anvilPattern1 = note "g4 ~ f4 ~ af4 ~ f4 af4 g4 g4 af4 f4 af4 g4 f4 ~"
+    let anvilPattern2 = note "g4 ~ f4 ~ af4 ~ f4 af4 g4 g4 af4 f4 bf4 f4 g4 ~"
+    d1 $ n "[c ~ c ~] [c*4] [c*4] [c c c ~]" # kick
+    d2 $ n "~ c ~ [~ ~ c ~]" # snare4
+    -- d4 toms1
+    d5 $ cat ((r 3 (tomsPattern1))) # toms2
+    -- d6 toms3
+    -- d7 toms4
+    d8 $ cat [anvilPattern1, anvilPattern2, anvilPattern1, anvilPattern2, anvilPattern1, anvilPattern2, anvilPattern1, anvilPattern1] # chorus (0.12, 0.5, 0.95, 0, 0.006) (anvil)
+    d9 $ cat [note "~", note "~", note "~", note "~", anvilPattern1, anvilPattern2, anvilPattern1, anvilPattern1] # chorus (0.12, 0.5, 0.95, 0, 0.006) (anvil # gain 1.1 # octave 6)
+    d11 $ cat [note "[[g3 ~ f3 ~] g3] ~" # legato "0.75 2.75 1 1"] # divergenceBass # room "[[0.12 ~ 0.12 ~] 0.5] ~"
 
 -- BRIDGE
 do
+    let tomsRandomisation = gain (rand * 0.04 + 0.6)
+    d4 $ fast 2 (n "[c*6] ~ ~ ~") # toms1 # tomsRandomisation
+    d5 $ fast 2 (n "~ [c*6] ~ ~") # toms2 # tomsRandomisation
+    d6 $ fast 2 (n "~ ~ [c*6] ~") # toms3 # tomsRandomisation
+    d7 $ fast 2 (n "~ ~ ~ [c*6]") # toms4 # tomsRandomisation
 
 -- SECTION B
 do
-    let phrase1 = map (# pan "[0.2 0.8]*2") [note "ef5 c5 d5 c5", note "c5 d5 c5 ef5", note "ef5 f5 ef5 d5", note "ef5 d5 c5 b4"]
-    let phrase2 = map (# pan "[0.2 0.8]*4") [note "[ef5 c5 d5 c5]*2", note "[c5 d5 c5 ef5]*2", note "[ef5 f5 ef5 d5]*2", note "ef5 f5 ef5 d5 ef5 d5 c5 b4"]
-    d1 $ note "c*4" # kick
-    d2 $ note "~ c ~ c" # snare4
-    d3 $ slowcat (phrase1 ++ phrase2) # anvil
-    d12 $ slowcat [note "[c3*4]*2 [d3*4]*2", note "[ef3*4]*2 [[f3*4] [g3*4]]", note "[af3*4]*2 [g3*4]*2", note "[f3*4]*2 [[ef3*4] [b2*4]]"] # bass
+    let anvilPhrase1 = map (# pan "[0.2 0.8]*4") [note "c5 ef5 c5 d5 ef5 c5 d5 c5", note "ef5 c5 d5 c5 ef5 d5 c5 d5", note "ef5 f5 ef5 d5 ef5 d5 ef5 d5", note "ef5 f5 ef5 d5 ef5 d5 c5 b4"] -- quaver
+    let anvilPhrase2 = n "c*8" -- gallop every other
+    let anvilPhrase3 = n "c*8" -- gallop
+    let anvilPhrase4 = n "c*16" -- semiquaver
+    let hihatPhrase1 = [n "c*16"]
+    let hihatPhrase2 = [n "c*16"]
+    let hihatPhrase3 = [n "c*16"]
+    let hihatPhrase4 = [n "c*16"]
+    d1 $ n "c*4" # kick
+    d2 $ every' 4 3 (# speed "1.01 0.9") $ n "~ c ~ c" # snare4 -- roughly 2 semitones down
+    -- d3 hihat
+    d4 silence
+    d5 silence
+    d6 silence
+    d7 silence
+    d9 $ cat (anvilPhrase1) # anvil
+    -- d10 forge
+    d12 $ cat [n "[c3*4]*2 [d3*4]*2", n "[ef3*4]*2 [[f3*4] [g3*4]]", n "[af3*4]*2 [g3*4]*2", n "[f3*4]*2 [[ef3*4] [b2*4]]"] # bass
+    d13 $ slow 16 (n "~ ~ ef6 ef6") # divergenceSoar # accelerate (bySemitones (-15))
+
 
 -- SECTION C
 do
-    d1 $ slowcat [note "[c*4] [c*4] ~ c", note "[c*4] [c*4] ~ c", note "[c*4] [c*4] c c", note "[c*4] c [c*4] c"] # kick
-    d2 $ slowcat [note "~ ~ ~ c", note "~ ~ ~ c", note "~ ~ ~ c", note "~ c ~ c"] # snare4
-    d7 $ slowcat [note "~ c*8", note "~ c*8", note "~ c*8", note "~ c*4 ~ c*4"] # hihat
-    --d10 $ slowcat [note "c3 ~", note "c3 ~", note "c3 ~", note "c3 ~ c3 ~"] # divergenceBass
-    d12 $ slowcat [note "~ ~ [ef3*4] [ef3*4]", note "~ ~ [d3*4] [d3*4]", note "~ ~ [ef3*4] [ef3*4]", note "~ [ef3*4] ~ [cs3*4]"] # bass
+    d1 $ cat [n "[c*4] [c*4] ~ c", n "[c*4] [c*4] ~ c", n "[c*4] [c*4] c c", n "[c*4] c [c*4] c"] # kick
+    d2 $ cat [n "~ ~ ~ c", n "~ ~ ~ c", n "~ ~ ~ c", n "~ c ~ c"] # snare4
+    d3 $ cat [n "~ c*8", n "~ c*8", n "~ c*8", n "~ c*4 ~ c*4"] # hihat
+    d9 silence
+    d11 $ cat
+        [
+            note "c3 ~", note "c3 ~", note "c3 ~", note "c3 ~ c3 ~",
+            note "c3 ~", note "c3 ~", note "c3 ~", note "c3 ~ c3 ~",
+            note "c3 ~", note "c3 ~", note "c3 ~", note "c3 ~ c3 ~",
+            note "c3 ~", note "c3 ~", note "c3 ~", note "c3 ~ c3 ~"
+        ] # divergenceBass
+    d12 $ cat
+        [
+            note "~ ~ [ef3*4] [ef3*4]", note "~ ~ [d3*4] [d3*4]", note "~ ~ [ef3*4] [ef3*4]", note "~ [ef3*4] ~ [cs3*4]",
+            note "~ ~ [ef3*4] [ef3*4]", note "~ ~ [d3*4] [d3*4]", note "~ ~ [ef3*4] [ef3*4]", note "~ [ef3*4] ~ [cs3*4]",
+            note "~ ~ [f3*4] [f3*4]", note "~ ~ [fs3*4] [fs3*4]", note "~ ~ [f3*4] [f3*4]", note "~ [f3*4] ~ [ef3*4]",
+            note "~ ~ [f3*4] [f3*4]", note "~ ~ [fs3*4] [fs3*4]", note "~ ~ [g3*4] [g3*4]", note "~ [g3*4] ~ [bf3*4]"
+        ] # bass
+    d13 silence
 
 -- SECTION D
 do
 
 -- SECTION E
-
--- BRIDGE
 do
+
+-- OUTRO
+do
+    let tomsRandomisation = gain (rand * 0.04 + 0.6)
+    d4 $ fast 2 (n "[c*6] ~ ~ ~") # toms1 # tomsRandomisation
+    d5 $ fast 2 (n "~ [c*6] ~ ~") # toms2 # tomsRandomisation
+    d6 $ fast 2 (n "~ ~ [c*6] ~") # toms3 # tomsRandomisation
+    d7 $ fast 2 (n "~ ~ ~ [c*6]") # toms4 # tomsRandomisation
 
 hush

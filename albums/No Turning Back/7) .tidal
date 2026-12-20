@@ -1,0 +1,11 @@
+setbpm(82)
+
+d1 $ cat [n "bf4*16", n "gf4*8 af4*8", n "bf4*8 [bf4*4 af4*4]", n "gf4*8 f4*8"] # sound "superpiano" # room 0.3 # size 0.8 # octave 3
+
+d2 $ cat [n "f5*16", n "ef5*8 gf5*8", n "f5*16", n "df5*8 c5*8"] # sound "superpiano" # room 0.3 # size 0.8 # octave 4-- the important thing is the final two notes of the phrase
+
+d3 $ cat [n "cs5 ~ ~ c5 ~ ~ bf4 c5", n "cs5 ~ ~ c5 ~ ~ bf4 c5", n "cs5 ~ ~ c5 ~ ~ bf4 c5", n "cs5 ~ ~ c5 ~ ~ bf4 a4"] # fourMid # lfo 5 # gain 1.1-- classic detuned saw
+
+-- A B C D structure, C/D bring in powerful brass
+
+hush

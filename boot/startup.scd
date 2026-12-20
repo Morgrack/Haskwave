@@ -22,6 +22,7 @@ s.reboot { // server options are only updated on reboot
 	s.options.maxNodes = 1024 * 32; // increase this if you are getting drop outs and the message "too many nodes"
 	s.options.numOutputBusChannels = 2; // set this to your hardware output channel size, if necessary
 	s.options.numInputBusChannels = 2; // set this to your hardware output channel size, if necessary
+	// Server.default.options.device = "Windows WDM-KS : Headphones (HD Audio Headphone)";
 	// boot the server and start SuperDirt
 	s.waitForBoot {
 		~dirt.stop; // stop any old ones, avoid duplicate dirt (if it is nil, this won't do anything)
@@ -59,92 +60,21 @@ s.reboot { // server options are only updated on reboot
 		//SAMPLES
 		(
 
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Haskwave/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/OST Audio - Free Synthwave Drums/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/E-muDrumulator/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/KorgDDD-1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/LinnLinn9000/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/LinnLinnDrum/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/OberheimDMX/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/RolandR8/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/RolandTR-626/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/RolandTR-707/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/SCIDrumTraks/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/SimmonsSDSV/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/Synthwave Dojo - 80s Drum Machines/YamahaRX5/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AJKPercusyn/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AkaiLinn/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AkaiMPC60/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AkaiXR10/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AlesisHR16/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/AlesisSR16/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/BossDR110/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/BossDR220/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/BossDR55/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/BossDR550/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/BossDR660/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/CasioRZ1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/CasioSK1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/CasioVL1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/DoepferMS404/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/EmuDrumulator/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/EmuModular/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/EmuSP12/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgDDM110/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgKPR77/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgKR55/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgKRZ/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgM1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgMinipops/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgPoly800/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/KorgT3/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/Linn9000/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/LinnDrum/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/LinnLM1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/LinnLM2/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/MFB512/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/MoogConcertMateMG1/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/MPC1000/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/OberheimDMX/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RhodesPolaris/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RhythmAce/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandCompurhythm1000/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandCompurhythm78/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandCompurhythm8000/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandD110/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandD70/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandDDR30/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandJD990/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandMC202/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandMC303/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandMT32/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandR70/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandR8/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandS50/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandSH09/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandSystem100/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR505/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR606/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR626/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR707/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR727/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR808/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/RolandTR909/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SakataDPM48/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SequentialCircuitsDrumtracks/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SequentialCircuitsTom/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SergeModular/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SimmonsSDS400/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SimmonsSDS5/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/SoundmastersR88/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/UnivoxMicroRhythmer12/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/ViscoSpaceDrum/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/XdrumLM8953/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/YamahaRM50/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/YamahaRX21/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/YamahaRX5/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/YamahaRY30/*");
-			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/tidal-drum-machines/machines/YamahaTG33/*");
+			~getSubdirectorySamples = {| path |
+				var directoryInfo = PathName.new(path);
+				directoryInfo.folders.do { | folder |
+					~dirt.loadSoundFiles(folder.pathOnly.asString ++ "*");
+				};
+			};
+
+			~getSubdirectorySamples.("D:/Programming/GitHub Projects/Haskwave/samples/drums/Synthwave Dojo - 80s Drum Machines");
+			~getSubdirectorySamples.("D:/Programming/GitHub Projects/Haskwave/samples/drums/tidal-drum-machines/machines");
+
+			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/drums/E-mu Drumulator EPROMs/*");
+			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/drums/OST Audio - Free Synthwave Drums/*");
+			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/guitars/*");
+			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/sfx/*");
+			~dirt.loadSoundFiles("D:/Programming/GitHub Projects/Haskwave/samples/vocals/*");
 
 		);
 
